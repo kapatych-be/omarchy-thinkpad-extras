@@ -1,0 +1,17 @@
+#!/bin/bash
+# Follow the active theme, including late hooks after rapid switches.
+theme=$(cat "$HOME/.local/state/omarchy/current/theme.name") || exit 0
+current=$(gsettings get org.gnome.desktop.interface cursor-theme) || exit 0
+case "$current" in "'default'"|"'TrackPointDark'"|"'TrackPointLight'") ;; *) exit 0 ;; esac
+case "$theme" in
+  thinkpad) target=TrackPointDark ;;
+  thinkpad-light) target=TrackPointLight ;;
+  *) [[ $current == "'default'" ]] && exit 0
+     target=default ;;
+esac
+if [[ -f $HOME/.config/omarchy/thinkpad-standard-pointer ]]; then target=default; fi
+size=$(gsettings get org.gnome.desktop.interface cursor-size) || exit 0
+hyprctl setcursor "$target" "$size" >/dev/null || exit 1
+if [[ $current != "'$target'" ]]; then
+  gsettings set org.gnome.desktop.interface cursor-theme "$target"
+fi

@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+import json,sys,subprocess as sp,os
+from pathlib import Path
+home=Path.home()
+cfg=home/'.config/omarchy'
+state=home/'.local/state/omarchy/current'
+bar=cfg/'shell.json'
+tool=home/'.local/bin'
+def run(*a):sp.run(a,check=True)
+def panel(compact):
+    data=json.loads(bar.read_text())
+    b=data['bar']
+    b['background']='opaque' if compact else 'glassy'
+    for entry in b['layout']['center']:
+        if entry['id']=='omarchy.clock' or entry['id'].endswith('calendar-clock'):
+            entry['format']='ddd dd MMM · HH:mm' if compact else 'dddd HH:mm'
+    tmp=bar.with_suffix('.thinkpad.tmp')
+    tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    tmp.chmod(bar.stat().st_mode & 0o777)
+    tmp.replace(bar)
+def cursor(enabled):
+    flag=cfg/'thinkpad-standard-pointer'
+    if enabled:flag.unlink(missing_ok=True)
+    else:flag.touch()
+    run(cfg/'hooks/theme-set.d/30-thinkpad-pointer')
+op=sys.argv[1] if len(sys.argv)>1 else 'open'
+if op=='open': run('omarchy-menu','summon','thinkpad')
+elif op in ('compact','glass'):panel(op=='compact')
+elif op in ('pointer','default'):cursor(op=='pointer')
+else:sys.exit(2)

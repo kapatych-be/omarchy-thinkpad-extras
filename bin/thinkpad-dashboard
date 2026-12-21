@@ -1,0 +1,3 @@
+#!/bin/bash
+export TP_MODE="${1:-dashboard}"
+exec qs -p "$HOME/.config/thinkpad-studio"

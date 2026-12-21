@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "thinkpad.workspaces",
+  "name": "Workspaces",
+  "version": "1.0.0",
+  "author": "kapatych-be",
+  "description": "Workspaces",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Workspaces",
+    "description": "Workspaces",
+    "category": "Compositor",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}

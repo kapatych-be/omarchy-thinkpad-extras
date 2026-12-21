@@ -1,0 +1,48 @@
+{
+  "logo": {
+    "type": "data",
+    "source": "$1╭───────────────────╮\n│  ╺┳╸╻ ╻╻┏┓╻╻┏     │\n│   ┃ ┣━┫┃┃┗┫┣┻┓ $2●$1  │\n│   ╹ ╹ ╹╹╹ ╹╹ ╹    │\n╰───────────────────╯",
+    "color": {
+      "1": "default",
+      "2": "red"
+    },
+    "padding": {
+      "top": 0,
+      "left": 1,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "red"
+    }
+  },
+  "modules": [
+    {
+      "type": "os",
+      "key": "OS   ",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "host",
+      "key": "Model",
+      "format": "{?version}{version}{?}{/version}{name}{/}"
+    },
+    {
+      "type": "wm",
+      "key": "WM   ",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "command",
+      "key": "Theme",
+      "text": "cat ~/.local/state/omarchy/current/theme.name"
+    },
+    {
+      "type": "memory",
+      "key": "RAM  ",
+      "format": "{used} / {total}"
+    }
+  ]
+}

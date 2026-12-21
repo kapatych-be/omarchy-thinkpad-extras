@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+import re, subprocess, sys, time, tomllib
+from pathlib import Path
+home = Path.home()
+cfg = home / '.config/omarchy'
+state = home / '.local/state/omarchy'
+style_file = cfg / 'thinkpad-lock-style'
+shell = cfg / 'shell.toml'
+theme = (state / 'current/theme.name').read_text().strip()
+mode = sys.argv[1]
+if mode == 'preview':
+    try:
+        subprocess.run(['omarchy-shell', 'lock', 'preview'], check=True)
+        time.sleep(4)
+    finally:
+        subprocess.run(['omarchy-shell', 'lock', 'hidePreview'])
+    sys.exit()
+styles = {'minimal', 'classic', 'graphite', 'thinkpad'}
+position_file = cfg / 'thinkpad-lock-position'
+positions = {'auto', 'left', 'center', 'right'}
+position = position_file.read_text().strip() if position_file.exists() else 'auto'
+if position not in positions:
+    position = 'auto'
+if mode in positions:
+    position = mode
+    mode = 'thinkpad'
+if mode == 'sync':
+    mode = style_file.read_text().strip() if style_file.exists() else 'minimal'
+if mode not in styles:
+    sys.exit('Unknown style')
+old = shell.read_text() if shell.exists() else ''
+new = re.sub(r'(?ms)^# ThinkPad lock begin\n.*?^# ThinkPad lock end\n?', '', old)
+if theme in ('thinkpad', 'thinkpad-light') and mode != 'minimal':
+    if mode == 'thinkpad':
+        block = f'thinkpad = "yes"\nthinkpad-position = "{position}"'
+    elif mode == 'classic':
+        block = 'border-active-width = 3\nborder-error-width = 3\nplaceholder = "' + ('#858b94' if theme == 'thinkpad' else '#68707c') + '"'
+    else:
+        block = 'border-active-width = 1\nborder-active = "#69717b"\nborder-error-width = 2'
+    marker = '# ThinkPad lock begin\n'
+    end = '\n# ThinkPad lock end\n'
+    section = re.search(r'(?m)^\[lock\][ \t]*\n',new)
+    if section:
+        new = new[:section.end()] + marker + block + end + new[section.end():]
+    else:
+        new = new.rstrip('\n') + '\n' + marker + '[lock]\n' + block + end
+tomllib.loads(new)
+if new != old:
+    shell.write_text(new)
+if sys.argv[1] != 'sync':
+    if sys.argv[1] in positions:
+        position_file.write_text(position+'\n')
+    style_file.write_text(mode+'\n')
+    subprocess.run(['omarchy-menu','refresh'],check=False)

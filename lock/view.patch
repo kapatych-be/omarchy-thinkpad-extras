@@ -1,0 +1,64 @@
+--- LockView.qml
++++ LockView.qml
+@@ -7,6 +7,21 @@
+ Item {
+   id: root
+ 
++  readonly property bool think: Commons.Color.shellValues["lock.thinkpad"] === "yes"
++  readonly property real offset: think ? Math.min(66, height * 0.1) : 0
++  // Keep the entire password field on screen, even on a portrait output.
++  readonly property real columnOffset: {
++    if (!think || width < 820 || width / Math.max(1, height) < 1.28) return 0
++    var alignment = Commons.Color.shellValues["lock.thinkpad-position"] || "auto"
++    if (alignment === "auto") {
++      var file = backgroundPath.split("/").pop()
++      if (file === "12-blueprint.png") alignment = "right"
++      else if (/^(10-thermal|16-assembly|20-bonsai-ink|21-pixel-room|22-trackpoint-graphic|23-mountain-sketch|24-service-manual|25-coffee|26-office|27-trackpoint-cut|28-evolution|29-isometric|30-fuji)\.png$/.test(file)) alignment = "left"
++    }
++    var travel = Math.min(width * 0.255, width / 2 - fieldWidth / 2 - 48)
++    return Math.round(alignment === "right" ? travel : alignment === "left" ? -travel : 0)
++  }
++
+   property string backgroundPath: ""
+   property string videoPosterPath: ""
+   property int backgroundVersion: 0
+@@ -143,12 +158,19 @@
+       source: wallpaper
+       autoPaddingEnabled: false
+       blurEnabled: root.loadBackground && wallpaper.ready
+-      blur: 1.0
+-      blurMax: 128
++      blur: root.think ? 0.54 : 1.0
++      blurMax: root.think ? 22 : 128
+       blurMultiplier: 1.25
+       contrast: -0.08
+     }
+ 
++    Loader {
++      anchors.fill: parent
++      active: root.think && root.loadBackground
++      source: "ThinkFace.qml"
++      onLoaded: item.shift = Qt.binding(function() { return root.columnOffset })
++    }
++
+     MouseArea {
+       anchors.fill: parent
+       hoverEnabled: true
+@@ -161,6 +183,8 @@
+       width: root.fieldWidth
+       height: root.fieldHeight
+       anchors.centerIn: parent
++      anchors.horizontalCenterOffset: root.columnOffset
++      anchors.verticalCenterOffset: root.offset
+       color: Commons.Color.lock.background
+       borderSpec: root.inputBorderSpec
+       radius: Style.cornerRadius
+@@ -282,7 +306,7 @@
+       objectName: "fingerprintUnavailableNotice"
+       textFormat: Text.PlainText
+       anchors.top: inputField.bottom
+-      anchors.topMargin: 18
++      anchors.topMargin: root.think ? 72 : 18
+       anchors.horizontalCenter: inputField.horizontalCenter
+       visible: root.fingerprintConfigured && root.fingerprintUnavailable
+       text: Commons.I18n.t("lock.fingerprintUnavailable")

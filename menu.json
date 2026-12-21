@@ -1,0 +1,172 @@
+{
+  "thinkpad": {
+    "label": "ThinkPad Settings",
+    "icon": "●",
+    "aliases": [
+      "tp",
+      "thinkpad-settings"
+    ]
+  },
+  "thinkpad.monitor": {
+    "label": "Монитор",
+    "icon": "󰍛",
+    "action": "~/.local/bin/thinkpad-dashboard"
+  },
+  "thinkpad.mode": {
+    "label": "Оформление",
+    "icon": "󰔎"
+  },
+  "thinkpad.wall": {
+    "label": "Обои",
+    "icon": "",
+    "action": "omarchy-menu summon appearance.background"
+  },
+  "thinkpad.bar": {
+    "label": "Верхняя панель",
+    "icon": "󰍜"
+  },
+  "thinkpad.lock": {
+    "label": "Блокировка",
+    "icon": "",
+    "target": "appearance.thinkpad-lock",
+    "when": "grep -qxE \"^thinkpad(-light)?$\" ~/.local/state/omarchy/current/theme.name"
+  },
+  "thinkpad.pointer": {
+    "label": "Курсор",
+    "icon": ""
+  },
+  "thinkpad.mode.font": {
+    "label": "Шрифт",
+    "icon": "",
+    "action": "omarchy-menu summon appearance.font"
+  },
+  "thinkpad.mode.icons": {
+    "label": "Иконки",
+    "icon": "󰀻",
+    "action": "omarchy-menu summon appearance.icons"
+  },
+  "thinkpad.art": {
+    "label": "Заставки",
+    "icon": "󰌪"
+  },
+  "thinkpad.art.saver": {
+    "label": "ASCII · ThinkPad",
+    "icon": "󰌪",
+    "action": "omarchy-launch-screensaver force"
+  },
+  "thinkpad.art.logo": {
+    "label": "Think · пульс",
+    "icon": "●",
+    "action": "qs -p ~/.config/thinkpad-studio/saver.qml"
+  },
+  "thinkpad.art.boot": {
+    "label": "Загрузка · вид",
+    "icon": "▤",
+    "action": "~/.local/bin/thinkpad-dashboard splash"
+  },
+  "thinkpad.mode.thinkpad": {
+    "label": "Тёмная",
+    "icon": "◐",
+    "checked": "grep -qx thinkpad ~/.local/state/omarchy/current/theme.name",
+    "action": "grep -qx thinkpad ~/.local/state/omarchy/current/theme.name || omarchy-theme-set thinkpad"
+  },
+  "thinkpad.mode.thinkpad-light": {
+    "label": "Светлая",
+    "icon": "◐",
+    "checked": "grep -qx thinkpad-light ~/.local/state/omarchy/current/theme.name",
+    "action": "grep -qx thinkpad-light ~/.local/state/omarchy/current/theme.name || omarchy-theme-set thinkpad-light"
+  },
+  "thinkpad.bar.compact": {
+    "label": "Компактная",
+    "icon": "━",
+    "checked": "jq -e '.bar.background==\"opaque\"' ~/.config/omarchy/shell.json >/dev/null",
+    "action": "~/.local/bin/thinkpad-settings compact"
+  },
+  "thinkpad.bar.glass": {
+    "label": "Стеклянная",
+    "icon": "━",
+    "checked": "jq -e '.bar.background==\"glassy\"' ~/.config/omarchy/shell.json >/dev/null",
+    "action": "~/.local/bin/thinkpad-settings glass"
+  },
+  "thinkpad.pointer.pointer": {
+    "label": "TrackPoint",
+    "icon": "",
+    "checked": "! test -f ~/.config/omarchy/thinkpad-standard-pointer",
+    "action": "~/.local/bin/thinkpad-settings pointer"
+  },
+  "thinkpad.pointer.default": {
+    "label": "Стандартный",
+    "icon": "",
+    "checked": "test -f ~/.config/omarchy/thinkpad-standard-pointer",
+    "action": "~/.local/bin/thinkpad-settings default"
+  },
+  "appearance.thinkpad-lock": {
+    "icon": "",
+    "label": "Экран блокировки",
+    "aliases": [
+      "lock-style"
+    ],
+    "when": "grep -qxE \"^thinkpad(-light)?$\" ~/.local/state/omarchy/current/theme.name"
+  },
+  "appearance.thinkpad-lock.minimal": {
+    "icon": "━",
+    "label": "Красная линия",
+    "action": "~/.local/bin/thinkpad-lock-style minimal",
+    "checked": "[[ $(cat ~/.config/omarchy/thinkpad-lock-style 2>/dev/null || echo minimal) == minimal ]]"
+  },
+  "appearance.thinkpad-lock.classic": {
+    "icon": "□",
+    "label": "Красная рамка",
+    "action": "~/.local/bin/thinkpad-lock-style classic",
+    "checked": "[[ $(cat ~/.config/omarchy/thinkpad-lock-style 2>/dev/null || echo minimal) == classic ]]"
+  },
+  "appearance.thinkpad-lock.graphite": {
+    "icon": "◇",
+    "label": "Серая рамка",
+    "action": "~/.local/bin/thinkpad-lock-style graphite",
+    "checked": "[[ $(cat ~/.config/omarchy/thinkpad-lock-style 2>/dev/null || echo minimal) == graphite ]]"
+  },
+  "appearance.thinkpad-lock.thinkpad": {
+    "icon": "●",
+    "label": "ThinkPad Lock",
+    "action": "~/.local/bin/thinkpad-lock-style thinkpad",
+    "checked": "[[ $(cat ~/.config/omarchy/thinkpad-lock-style 2>/dev/null) == thinkpad ]]"
+  },
+  "appearance.thinkpad-lock.position": {
+    "icon": "󰍜",
+    "label": "Расположение",
+    "aliases": [
+      "lock-position"
+    ],
+    "when": "grep -qx thinkpad ~/.config/omarchy/thinkpad-lock-style"
+  },
+  "appearance.thinkpad-lock.position.auto": {
+    "icon": "󰸉",
+    "label": "По рисунку",
+    "action": "~/.local/bin/thinkpad-lock-style auto",
+    "checked": "[[ $(cat ~/.config/omarchy/thinkpad-lock-position 2>/dev/null || echo auto) == auto ]]"
+  },
+  "appearance.thinkpad-lock.position.left": {
+    "icon": "←",
+    "label": "Слева",
+    "action": "~/.local/bin/thinkpad-lock-style left",
+    "checked": "[[ $(cat ~/.config/omarchy/thinkpad-lock-position 2>/dev/null || echo auto) == left ]]"
+  },
+  "appearance.thinkpad-lock.position.center": {
+    "icon": "●",
+    "label": "По центру",
+    "action": "~/.local/bin/thinkpad-lock-style center",
+    "checked": "[[ $(cat ~/.config/omarchy/thinkpad-lock-position 2>/dev/null || echo auto) == center ]]"
+  },
+  "appearance.thinkpad-lock.position.right": {
+    "icon": "→",
+    "label": "Справа",
+    "action": "~/.local/bin/thinkpad-lock-style right",
+    "checked": "[[ $(cat ~/.config/omarchy/thinkpad-lock-position 2>/dev/null || echo auto) == right ]]"
+  },
+  "appearance.thinkpad-lock.preview": {
+    "icon": "",
+    "label": "Просмотр · 4 с",
+    "action": "~/.local/bin/thinkpad-lock-style preview"
+  }
+}

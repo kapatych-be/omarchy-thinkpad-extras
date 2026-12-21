@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "thinkpad.separator",
+  "name": "Divider",
+  "version": "1.0.0",
+  "author": "kapatych-be",
+  "description": "ThinkPad status divider",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Divider",
+    "description": "Status divider",
+    "category": "Compositor",
+    "allowMultiple": true,
+    "defaultSection": "left"
+  }
+}

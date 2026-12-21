@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "thinkpad.trackpoint",
+  "name": "Trackpoint",
+  "version": "1.0.0",
+  "author": "kapatych-be",
+  "description": "Trackpoint",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Trackpoint",
+    "description": "Trackpoint",
+    "category": "Compositor",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}
