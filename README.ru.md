@@ -10,6 +10,16 @@
 | --- | --- |
 | ![Настройки](docs/settings.png) | ![Датчики](docs/dashboard.png) |
 
+## Варианты блокировки
+
+Предпросмотр в Quickshell. Нажми на кадр, чтобы открыть его в полном размере.
+
+| Тёмная | Светлая |
+| --- | --- |
+| [![Тёмная · Trackpoint](docs/trackpoint-dark.jpg)](docs/trackpoint-dark.jpg) | [![Светлая · Trackpoint](docs/trackpoint-light.jpg)](docs/trackpoint-light.jpg) |
+| [![Тёмная · Bonsai](docs/bonsai-dark.jpg)](docs/bonsai-dark.jpg) | [![Светлая · Bonsai](docs/bonsai-light.jpg)](docs/bonsai-light.jpg) |
+| [![Тёмная · Coffee](docs/coffee-dark.jpg)](docs/coffee-dark.jpg) | [![Светлая · Coffee](docs/coffee-light.jpg)](docs/coffee-light.jpg) |
+
 ## Попробовать без установки
 
 ```bash

@@ -10,7 +10,17 @@ A red TrackPoint menu button, a live hardware dashboard and an optional lock scr
 | --- | --- |
 | ![Settings](docs/settings.png) | ![Dashboard](docs/dashboard.png) |
 
-Tested on Omarchy 4.6.1, Hyprland and Quickshell. Screenshots show the author's desktop at 125% scale. Current menu labels and dashboard text are in Russian. Battery health is full capacity divided by design capacity. Missing sensors display a dash.
+Tested on Omarchy 4.6.1, Hyprland and Quickshell. Current menu labels and dashboard text are in Russian. Battery health is full capacity divided by design capacity. Missing sensors display a dash.
+
+## Lock screen gallery
+
+Quickshell previews. Click any image to open it at full resolution.
+
+| Dark | Light |
+| --- | --- |
+| [![Dark · Trackpoint](docs/trackpoint-dark.jpg)](docs/trackpoint-dark.jpg) | [![Light · Trackpoint](docs/trackpoint-light.jpg)](docs/trackpoint-light.jpg) |
+| [![Dark · Bonsai](docs/bonsai-dark.jpg)](docs/bonsai-dark.jpg) | [![Light · Bonsai](docs/bonsai-light.jpg)](docs/bonsai-light.jpg) |
+| [![Dark · Coffee](docs/coffee-dark.jpg)](docs/coffee-dark.jpg) | [![Light · Coffee](docs/coffee-light.jpg)](docs/coffee-light.jpg) |
 
 ## Try the dashboard first
 
